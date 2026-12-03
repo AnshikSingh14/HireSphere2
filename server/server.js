@@ -58,6 +58,21 @@ app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`HireSphere server running on port ${PORT}`);
+// app.listen(PORT, () => {
+//   console.log(`HireSphere server running on port ${PORT}`);
+// });
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed"
+    });
+  }
 });
+
+module.exports = app;
